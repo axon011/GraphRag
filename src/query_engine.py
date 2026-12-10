@@ -4,8 +4,6 @@ query_engine.py
 GraphRAG Query Engine
 Performs intelligent matching between candidates and job requirements using knowledge graphs.
 
-Author: Your Name
-Date: 2025
 """
 
 from typing import List, Dict, Tuple, Optional

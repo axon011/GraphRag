@@ -1,14 +1,17 @@
 # Simple ingestion: reads text/markdown files, splits, embeds, builds FAISS index.
 
+import os
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 import faiss
 import pickle
 
-DATA_DIR = Path(r"c:\Users\Aravind\Desktop\workspace\GIT\graph\data")
-INDEX_PATH = Path(r"c:\Users\Aravind\Desktop\workspace\GIT\graph\index.faiss")
-META_PATH = Path(r"c:\Users\Aravind\Desktop\workspace\GIT\graph\meta.pkl")
+# Paths are relative to the repo root; override DATA_DIR / OUTPUT_DIR with environment variables.
+DATA_DIR = Path(os.environ.get("DATA_DIR", "Data"))
+OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", "output"))
+INDEX_PATH = OUTPUT_DIR / "index.faiss"
+META_PATH = OUTPUT_DIR / "meta.pkl"
 
 def load_text_files(d):
     docs = []
@@ -54,5 +57,6 @@ def build_index(docs):
     print(f"Saved index ({X.shape[0]} vectors) -> {INDEX_PATH}")
 
 if __name__ == "__main__":
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     docs = load_text_files(DATA_DIR)
     build_index(docs)

@@ -17,7 +17,6 @@ from .build_knowledge_graph import KnowledgeGraph, ResumeGraphBuilder, RelationT
 from .query_engine import MatchingEngine, MatchResult
 
 __version__ = "1.0.0"
-__author__ = "Your Name"
 
 __all__ = [
     'Entity',

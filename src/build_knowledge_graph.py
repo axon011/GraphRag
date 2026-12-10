@@ -4,8 +4,6 @@ build_knowledge_graph.py
 Knowledge Graph Construction Pipeline
 Builds entity-relationship graphs from extracted entities for GraphRAG processing.
 
-Author: Your Name
-Date: 2025
 """
 
 from typing import List, Dict, Optional, Set, Tuple

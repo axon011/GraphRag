@@ -4,8 +4,6 @@ tests/test_matching.py
 Unit tests for candidate-job matching engine
 Tests entity extraction, graph building, and matching logic.
 
-Author: Your Name
-Date: 2025
 """
 
 import unittest
