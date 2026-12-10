@@ -4,8 +4,6 @@ extract_entities.py
 Entity Extraction Pipeline
 Extracts SKILL, ROLE, COMPANY, DURATION, and CERTIFICATION entities from resumes and job descriptions.
 
-Author: Your Name
-Date: 2025
 """
 
 from typing import List, Dict, Optional, Tuple
